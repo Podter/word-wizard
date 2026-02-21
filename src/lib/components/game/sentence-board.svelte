@@ -3,9 +3,13 @@
 
 	import type { Word } from './types';
 
-	export let level: SimpleLevel | MultipleSentencesLevel | LongSentenceLevel;
-	export let filledSlots: Record<string, Word | null>;
-	export let onSlotCleared: (slotId: string) => void;
+	interface Props {
+		level: SimpleLevel | MultipleSentencesLevel | LongSentenceLevel;
+		filledSlots: Record<string, Word | null>;
+		onSlotCleared: (slotId: string) => void;
+	}
+
+	const { level, filledSlots, onSlotCleared }: Props = $props();
 
 	// Split sentence by placeholders like {place}, {job}, etc.
 	function getSentenceParts(sentence: string): (string | { type: 'placeholder'; id: string })[] {
@@ -48,7 +52,7 @@
 				class="drop-zone"
 				class:filled={filledSlots['0']}
 				data-type="any"
-				on:contextmenu={(e) => handleRightClick(e, '0')}
+				oncontextmenu={(e) => handleRightClick(e, '0')}
 				role="button"
 				tabindex="0"
 			>
@@ -61,7 +65,7 @@
 			</div>
 		</div>
 	{:else if level.type === 'multiple-sentences'}
-		{#each Object.entries(level.sentences) as [slotId, sentenceTemplate]}
+		{#each Object.entries(level.sentences) as [slotId, sentenceTemplate] (slotId)}
 			<div
 				class="sentence flex flex-wrap items-center justify-center text-3xl font-bold text-slate-700 md:text-5xl"
 			>
@@ -71,7 +75,7 @@
 					class="drop-zone"
 					class:filled={filledSlots[slotId]}
 					data-type={slotId}
-					on:contextmenu={(e) => handleRightClick(e, slotId)}
+					oncontextmenu={(e) => handleRightClick(e, slotId)}
 					role="button"
 					tabindex="0"
 				>
@@ -88,7 +92,7 @@
 		<div
 			class="sentence flex flex-wrap items-center justify-center text-3xl font-bold text-slate-700 md:text-5xl"
 		>
-			{#each getSentenceParts(level.sentence) as part}
+			{#each getSentenceParts(level.sentence) as part, i (i)}
 				{#if typeof part === 'string'}
 					<span>{part}</span>
 				{:else}
@@ -97,7 +101,7 @@
 						class="drop-zone"
 						class:filled={filledSlots[part.id]}
 						data-type={part.id}
-						on:contextmenu={(e) => handleRightClick(e, part.id)}
+						oncontextmenu={(e) => handleRightClick(e, part.id)}
 						role="button"
 						tabindex="0"
 					>

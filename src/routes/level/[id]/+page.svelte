@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { Word } from '$lib/components/game/types';
-	import type { LongSentenceLevel, MultipleSentencesLevel, SimpleLevel } from '$lib/levels/types';
 	import GameHeader from '$lib/components/game/game-header.svelte';
 	import SentenceBoard from '$lib/components/game/sentence-board.svelte';
 	import { speak } from '$lib/components/game/speak';
@@ -8,31 +7,30 @@
 	import JSConfetti from 'js-confetti';
 	import { onMount } from 'svelte';
 
-	interface PageData {
-		data: SimpleLevel | MultipleSentencesLevel | LongSentenceLevel;
-	}
+	import type { PageData } from './$types';
 
-	export let data: PageData;
+	const { data }: { data: PageData } = $props();
 
 	const jsConfetti = new JSConfetti();
-	const level = data.data;
+	const level = $derived(data.data);
+	const STORAGE_KEY = $derived(`used-words-level-${level.id}`);
 
-	let initialWords: Word[] = [];
-	let shuffledWords: Word[] = [];
+	// Reactive state
+	let initialWords: Word[] = $state([]);
+	let shuffledWords: Word[] = $state([]);
+	let filledSlots: Record<string, Word | null> = $state({});
+	let wordToSlotMap: Record<string, string> = $state({});
+	let usedWords: Set<string> = $state(new Set());
+
+	// Drag state (not bound to UI — plain variables)
 	let draggedElement: HTMLElement | null = null;
-	let startX = 0,
-		startY = 0;
-	let currentX = 0,
-		currentY = 0;
+	let startX = 0;
+	let startY = 0;
+	let currentX = 0;
+	let currentY = 0;
 	let initialRect: DOMRect | null = null;
 	let animationFrameId: number | null = null;
-	let usedWords: Set<string> = new Set();
-
-	const STORAGE_KEY = `used-words-level-${level.id}`;
-
-	// Dynamic slots based on level type
-	let filledSlots: Record<string, Word | null> = {};
-	let wordToSlotMap: Record<string, string> = {}; // Maps from wordId to slotId
+	let lastSpeakPromise: Promise<void> = Promise.resolve();
 
 	function initializeSlots() {
 		filledSlots = {};
@@ -41,9 +39,9 @@
 		if (level.type === 'simple') {
 			filledSlots['0'] = null;
 		} else if (level.type === 'multiple-sentences') {
-			Object.keys(level.sentences).forEach((key) => {
+			for (const key of Object.keys(level.sentences)) {
 				filledSlots[key] = null;
-			});
+			}
 		} else if (level.type === 'long-sentence') {
 			const regex = /{(\w+)}/g;
 			let match;
@@ -53,19 +51,8 @@
 		}
 	}
 
-	function getSlotIdsForLevel(): string[] {
+	function getSlotIds(): string[] {
 		return Object.keys(filledSlots);
-	}
-
-	function getWordsForSlot(slotId: string): { word: string; emoji: string }[] {
-		if (level.type === 'simple') {
-			return level.words;
-		} else if (level.type === 'multiple-sentences') {
-			return level.words[slotId as keyof typeof level.words] || [];
-		} else if (level.type === 'long-sentence') {
-			return level.words[slotId] || [];
-		}
-		return [];
 	}
 
 	function convertLevelWordsToCards(): Word[] {
@@ -73,38 +60,17 @@
 		let cardId = 0;
 
 		if (level.type === 'simple') {
-			level.words.forEach((w) => {
-				cards.push({
-					id: `w${cardId++}`,
-					text: w.word,
-					emoji: w.emoji,
-					category: undefined
-				});
-			});
-		} else if (level.type === 'multiple-sentences') {
-			Object.keys(level.words).forEach((slotKey) => {
-				const wordsForSlot = level.words[slotKey as keyof typeof level.words];
-				wordsForSlot.forEach((w) => {
-					cards.push({
-						id: `w${cardId++}`,
-						text: w.word,
-						emoji: w.emoji,
-						category: slotKey
-					});
-				});
-			});
-		} else if (level.type === 'long-sentence') {
-			Object.keys(level.words).forEach((slotKey) => {
-				const wordsForSlot = level.words[slotKey];
-				wordsForSlot.forEach((w) => {
-					cards.push({
-						id: `w${cardId++}`,
-						text: w.word,
-						emoji: w.emoji,
-						category: slotKey
-					});
-				});
-			});
+			for (const w of level.words) {
+				cards.push({ id: `w${cardId++}`, text: w.word, emoji: w.emoji, category: undefined });
+			}
+		} else {
+			// 'multiple-sentences' and 'long-sentence' both have Record<string, Word[]>
+			const wordMap = level.words as Record<string, { word: string; emoji: string }[]>;
+			for (const slotKey of Object.keys(wordMap)) {
+				for (const w of wordMap[slotKey]) {
+					cards.push({ id: `w${cardId++}`, text: w.word, emoji: w.emoji, category: slotKey });
+				}
+			}
 		}
 
 		return cards;
@@ -116,36 +82,21 @@
 	}
 
 	function canDropWordInSlot(word: Word, slotId: string): boolean {
-		if (level.type === 'simple') {
-			return true;
-		} else if (level.type === 'multiple-sentences') {
-			// Word's category should match the slot
-			return word.category === slotId;
-		} else if (level.type === 'long-sentence') {
-			// Word's category should match the slot
-			return word.category === slotId;
-		}
-		return false;
+		if (level.type === 'simple') return true;
+		return word.category === slotId;
 	}
 
 	function onPointerDown(e: PointerEvent, word: Word) {
 		if (draggedElement) return;
 
-		// Mark word as used
-		if (!usedWords.has(word.id)) {
-			usedWords.add(word.id);
-			saveUsedWords();
-		}
-
 		const target = e.currentTarget as HTMLElement;
 		draggedElement = target;
 		initialRect = draggedElement.getBoundingClientRect();
 
-		// Create and insert placeholder
 		const placeholder = document.createElement('div');
 		placeholder.className = 'word-card-placeholder';
-		placeholder.style.width = initialRect.width + 'px';
-		placeholder.style.height = initialRect.height + 'px';
+		placeholder.style.width = `${initialRect.width}px`;
+		placeholder.style.height = `${initialRect.height}px`;
 		draggedElement.parentNode?.insertBefore(placeholder, draggedElement.nextSibling);
 		draggedElement.setAttribute('data-has-placeholder', 'true');
 
@@ -155,13 +106,11 @@
 		currentY = e.clientY;
 
 		draggedElement.classList.add('dragging');
-		draggedElement.style.width = initialRect.width + 'px';
-
+		draggedElement.style.width = `${initialRect.width}px`;
 		document.body.classList.add('dragging-active');
+
 		speak(word.text);
-
 		animationFrameId = requestAnimationFrame(updateDragPosition);
-
 		document.addEventListener('pointermove', onPointerMove);
 		document.addEventListener('pointerup', onPointerUp);
 	}
@@ -177,23 +126,15 @@
 
 		const dx = currentX - startX;
 		const dy = currentY - startY;
-
-		const x = initialRect.left + dx;
-		const y = initialRect.top + dy;
-
-		// Add slight rotation based on horizontal drag direction
 		const rotation = Math.max(Math.min(dx / 30, 8), -8);
-		draggedElement.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg)`;
+		draggedElement.style.transform = `translate3d(${initialRect.left + dx}px, ${initialRect.top + dy}px, 0) rotate(${rotation}deg)`;
 
-		const zones = document.querySelectorAll('.drop-zone');
-		zones.forEach((zone) => {
+		for (const zone of document.querySelectorAll('.drop-zone')) {
 			const r = zone.getBoundingClientRect();
-			if (currentX > r.left && currentX < r.right && currentY > r.top && currentY < r.bottom) {
-				zone.classList.add('drag-over');
-			} else {
-				zone.classList.remove('drag-over');
-			}
-		});
+			const isOver =
+				currentX > r.left && currentX < r.right && currentY > r.top && currentY < r.bottom;
+			zone.classList.toggle('drag-over', isOver);
+		}
 
 		animationFrameId = requestAnimationFrame(updateDragPosition);
 	}
@@ -201,40 +142,31 @@
 	function onPointerUp(e: PointerEvent) {
 		if (!draggedElement) return;
 
-		if (animationFrameId !== null) {
-			cancelAnimationFrame(animationFrameId);
-		}
+		if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
 		document.body.classList.remove('dragging-active');
 
-		const zones = document.querySelectorAll('.drop-zone');
 		let dropped = false;
+		const word = shuffledWords.find((w) => w.id === draggedElement!.id);
 
-		const wordId = draggedElement.id;
-		const word = shuffledWords.find((w) => w.id === wordId);
-
-		zones.forEach((zone) => {
+		for (const zone of document.querySelectorAll('.drop-zone')) {
 			const r = zone.getBoundingClientRect();
 			if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) {
 				const slotId = zone.id.replace('slot-', '');
 				if (word && canDropWordInSlot(word, slotId)) {
 					handleDrop(word, slotId);
 					dropped = true;
-				} else if (word && !canDropWordInSlot(word, slotId)) {
+				} else if (word) {
 					speak(`That doesn't belong here!`);
 				}
 			}
 			zone.classList.remove('drag-over');
-		});
+		}
 
 		if (!dropped) returnToOriginal(draggedElement);
 
-		// Remove placeholder
 		const placeholder = draggedElement?.nextElementSibling;
-		if (placeholder && placeholder.classList.contains('word-card-placeholder')) {
-			placeholder.remove();
-		}
+		if (placeholder?.classList.contains('word-card-placeholder')) placeholder.remove();
 		draggedElement.removeAttribute('data-has-placeholder');
-
 		draggedElement.classList.remove('dragging');
 		draggedElement = null;
 
@@ -243,24 +175,22 @@
 		checkWinCondition();
 	}
 
-	let lastSpeakPromise: Promise<void> = Promise.resolve();
-
 	function handleDrop(word: Word, slotId: string) {
-		// If slot already has a word, return it to the list
-		if (filledSlots[slotId]) {
-			const existingWord = filledSlots[slotId];
-			if (existingWord) {
-				shuffledWords = [...shuffledWords, existingWord];
-				delete wordToSlotMap[existingWord.id];
-			}
+		const existingWord = filledSlots[slotId];
+		if (existingWord) {
+			shuffledWords = [...shuffledWords, existingWord];
+			delete wordToSlotMap[existingWord.id];
 		}
 
-		// Place new word in slot
 		filledSlots[slotId] = word;
 		wordToSlotMap[word.id] = slotId;
 		shuffledWords = shuffledWords.filter((w) => w.id !== word.id);
 
-		// Speak the sentence
+		if (!usedWords.has(word.id)) {
+			usedWords = new Set([...usedWords, word.id]);
+			saveUsedWords();
+		}
+
 		lastSpeakPromise = speakSentenceWithWord(slotId, word);
 
 		if (draggedElement) {
@@ -271,51 +201,40 @@
 	}
 
 	function speakSentenceWithWord(slotId: string, word: Word): Promise<void> {
-		let sentence = '';
-
 		if (level.type === 'simple') {
-			sentence = `${level.sentence} ${word.text}`;
-		} else if (level.type === 'multiple-sentences') {
-			sentence = `${level.sentences[slotId as keyof typeof level.sentences]} ${word.text}`;
-		} else if (level.type === 'long-sentence') {
-			// For long sentences, construct the full sentence
-			const parts: string[] = [];
-			const regex = /{(\w+)}/g;
-			let lastIndex = 0;
-			let match;
-
-			while ((match = regex.exec(level.sentence)) !== null) {
-				if (match.index > lastIndex) {
-					parts.push(level.sentence.substring(lastIndex, match.index));
-				}
-				const placeholderId = match[1];
-				if (placeholderId === slotId) {
-					parts.push(word.text);
-				} else if (filledSlots[placeholderId]) {
-					parts.push(filledSlots[placeholderId]!.text);
-				} else {
-					parts.push(`{${placeholderId}}`);
-				}
-				lastIndex = match.index + match[0].length;
-			}
-
-			if (lastIndex < level.sentence.length) {
-				parts.push(level.sentence.substring(lastIndex));
-			}
-
-			sentence = parts.join('');
+			return speak(`${level.sentence} ${word.text}`);
 		}
 
-		return speak(sentence);
+		if (level.type === 'multiple-sentences') {
+			const sentence = level.sentences[slotId as keyof typeof level.sentences];
+			return speak(`${sentence} ${word.text}`);
+		}
+
+		// long-sentence: reconstruct the full sentence with current slot values
+		const parts: string[] = [];
+		const regex = /{(\w+)}/g;
+		let lastIndex = 0;
+		let match;
+
+		while ((match = regex.exec(level.sentence)) !== null) {
+			if (match.index > lastIndex) parts.push(level.sentence.substring(lastIndex, match.index));
+			const id = match[1];
+			parts.push(id === slotId ? word.text : (filledSlots[id]?.text ?? `{${id}}`));
+			lastIndex = match.index + match[0].length;
+		}
+
+		if (lastIndex < level.sentence.length) parts.push(level.sentence.substring(lastIndex));
+
+		return speak(parts.join(''));
 	}
 
 	function onSlotCleared(slotId: string) {
 		const clearedWord = filledSlots[slotId];
-		if (clearedWord) {
-			shuffledWords = [...shuffledWords, clearedWord];
-			filledSlots[slotId] = null;
-			delete wordToSlotMap[clearedWord.id];
-		}
+		if (!clearedWord) return;
+
+		shuffledWords = [...shuffledWords, clearedWord];
+		filledSlots[slotId] = null;
+		delete wordToSlotMap[clearedWord.id];
 	}
 
 	function returnToOriginal(card: HTMLElement) {
@@ -325,33 +244,26 @@
 	}
 
 	async function checkWinCondition() {
-		const slotIds = getSlotIdsForLevel();
-		const allSlotsFilled = slotIds.every((slotId) => filledSlots[slotId] !== null);
+		const allSlotsFilled = getSlotIds().every((id) => filledSlots[id] !== null);
+		if (!allSlotsFilled) return;
 
-		if (allSlotsFilled) {
-			jsConfetti.addConfetti();
+		jsConfetti.addConfetti();
+		await lastSpeakPromise;
 
-			// Wait for the current sentence to finish speaking
-			await lastSpeakPromise;
-
-			setTimeout(() => {
-				speak('Well done!');
-				setTimeout(() => {
-					resetGame();
-				}, 1000);
-			}, 300);
-		}
+		setTimeout(() => {
+			speak('Well done!');
+			setTimeout(resetGame, 1000);
+		}, 300);
 	}
 
 	function resetGame() {
 		initializeSlots();
 		shuffledWords = initialWords;
-		filledSlots = { ...filledSlots }; // Force reactivity
 	}
 
 	function saveUsedWords() {
 		try {
-			localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(usedWords)));
+			localStorage.setItem(STORAGE_KEY, JSON.stringify([...usedWords]));
 		} catch (e) {
 			console.error('Failed to save used words:', e);
 		}
@@ -360,9 +272,7 @@
 	function loadUsedWords() {
 		try {
 			const saved = localStorage.getItem(STORAGE_KEY);
-			if (saved) {
-				usedWords = new Set(JSON.parse(saved));
-			}
+			if (saved) usedWords = new Set(JSON.parse(saved));
 		} catch (e) {
 			console.error('Failed to load used words:', e);
 		}
@@ -372,7 +282,6 @@
 		loadUsedWords();
 		initializeSlots();
 
-		// Shuffle words for levels with multiple categories
 		if (level.type === 'multiple-sentences' || level.type === 'long-sentence') {
 			shuffleWords();
 		} else {
@@ -382,10 +291,7 @@
 
 		const preventDrag = (e: Event) => e.preventDefault();
 		window.addEventListener('dragstart', preventDrag);
-
-		return () => {
-			window.removeEventListener('dragstart', preventDrag);
-		};
+		return () => window.removeEventListener('dragstart', preventDrag);
 	});
 </script>
 

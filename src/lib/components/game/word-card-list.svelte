@@ -1,13 +1,17 @@
 <script lang="ts">
 	import type { Word } from './types';
 
-	export let words: Word[];
-	export let onPointerDown: (e: PointerEvent, word: Word) => void;
-	export let usedWords: Set<string> = new Set();
+	interface Props {
+		words: Word[];
+		onPointerDown: (e: PointerEvent, word: Word) => void;
+		usedWords?: Set<string>;
+	}
 
-	let scrollContainer: HTMLDivElement;
-	let canScrollUp = false;
-	let canScrollDown = true;
+	const { words, onPointerDown, usedWords = new Set() }: Props = $props();
+
+	let scrollContainer: HTMLDivElement = $state(null!);
+	let canScrollUp = $state(false);
+	let canScrollDown = $state(true);
 
 	function updateScrollButtons() {
 		if (scrollContainer) {
@@ -18,15 +22,11 @@
 	}
 
 	function scrollUp() {
-		if (scrollContainer) {
-			scrollContainer.scrollBy({ top: -150, behavior: 'smooth' });
-		}
+		scrollContainer?.scrollBy({ top: -150, behavior: 'smooth' });
 	}
 
 	function scrollDown() {
-		if (scrollContainer) {
-			scrollContainer.scrollBy({ top: 150, behavior: 'smooth' });
-		}
+		scrollContainer?.scrollBy({ top: 150, behavior: 'smooth' });
 	}
 </script>
 
@@ -37,7 +37,7 @@
 		<button
 			class="scroll-button"
 			class:disabled={!canScrollUp}
-			on:click={scrollUp}
+			onclick={scrollUp}
 			disabled={!canScrollUp}
 			aria-label="Scroll up"
 		>
@@ -58,7 +58,7 @@
 
 		<div
 			bind:this={scrollContainer}
-			on:scroll={updateScrollButtons}
+			onscroll={updateScrollButtons}
 			id="card-container"
 			class="grid grid-cols-2 gap-4 overflow-y-auto pr-2 md:grid-cols-1"
 		>
@@ -69,7 +69,7 @@
 					class:used={usedWords.has(word.id)}
 					role="button"
 					tabindex="0"
-					on:pointerdown={(e) => onPointerDown(e, word)}
+					onpointerdown={(e) => onPointerDown(e, word)}
 					data-text={word.text}
 					data-category={word.category}
 				>
@@ -85,7 +85,7 @@
 		<button
 			class="scroll-button"
 			class:disabled={!canScrollDown}
-			on:click={scrollDown}
+			onclick={scrollDown}
 			disabled={!canScrollDown}
 			aria-label="Scroll down"
 		>

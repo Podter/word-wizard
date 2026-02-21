@@ -1,5 +1,9 @@
 <script lang="ts">
-	export let onReset: () => void;
+	interface Props {
+		onReset: () => void;
+	}
+
+	const { onReset }: Props = $props();
 </script>
 
 <header class="relative z-10 flex items-center justify-between bg-white p-6 shadow-sm">
@@ -8,7 +12,7 @@
 		<p class="text-sm text-gray-500">Vocabulary in Sentences (คำศัพท์ในประโยค)</p>
 	</div>
 	<button
-		on:click={onReset}
+		onclick={onReset}
 		class="pointer-events-auto rounded-full bg-blue-100 px-4 py-2 font-semibold text-blue-700 transition-colors hover:bg-blue-200"
 	>
 		Reset Game
