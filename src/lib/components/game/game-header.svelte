@@ -3,11 +3,12 @@
 	import { goto } from '$app/navigation';
 
 	interface Props {
-		levelName?: string;
+		levelId: string;
+		levelName: string;
 		onReset: () => void;
 	}
 
-	const { levelName, onReset }: Props = $props();
+	const { levelId, levelName, onReset }: Props = $props();
 </script>
 
 <header class="relative z-10 flex items-center justify-between bg-white p-6 shadow-sm">
@@ -21,12 +22,8 @@
 			<ArrowLeftIcon size={20} class="text-gray-700" />
 		</button>
 		<div>
-			<h1 class="text-2xl font-bold text-blue-600">Smart English</h1>
-			{#if levelName}
-				<p class="text-sm text-gray-500">Level {levelName}</p>
-			{:else}
-				<p class="text-sm text-gray-500">Vocabulary in Sentences (คำศัพท์ในประโยค)</p>
-			{/if}
+			<h1 class="text-2xl font-bold text-blue-600">{levelName}</h1>
+			<p class="text-sm text-gray-500">Level {levelId}</p>
 		</div>
 	</div>
 	<button

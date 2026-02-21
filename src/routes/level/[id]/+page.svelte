@@ -310,7 +310,7 @@
 </script>
 
 <svelte:head>
-	<title>Learn English - Level {level.id}</title>
+	<title>WordWizard - Level {level.id}</title>
 	<meta
 		name="viewport"
 		content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
@@ -318,7 +318,7 @@
 </svelte:head>
 
 <div class="flex h-screen flex-col bg-blue-50">
-	<GameHeader levelName={`${level.id}`} onReset={resetGame} />
+	<GameHeader levelName={level.name} levelId={`${level.id}`} onReset={resetGame} />
 
 	<main class="flex flex-1 flex-col gap-6 overflow-hidden p-4 md:flex-row">
 		<SentenceBoard {level} {filledSlots} {onSlotCleared} />

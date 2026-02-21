@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>Learn English - Select a Level</title>
+	<title>WordWizard</title>
 </svelte:head>
 
 <div class="min-h-screen bg-linear-to-br from-blue-50 to-blue-100 p-6">
@@ -15,7 +15,7 @@
 			>
 				Welcome! Let&apos;s practice together
 			</p>
-			<h1 class="mb-3 text-5xl font-bold text-blue-600">Learn English</h1>
+			<h1 class="mb-3 text-5xl font-bold text-blue-600">WordWizard</h1>
 			<p class="text-xl text-gray-600">Pick a level and start learning through sentences</p>
 		</header>
 
