@@ -215,6 +215,8 @@
 		checkWinCondition();
 	}
 
+	let lastSpeakPromise: Promise<void> = Promise.resolve();
+
 	function handleDrop(word: Word, slotId: string) {
 		// If slot already has a word, return it to the list
 		if (filledSlots[slotId]) {
@@ -231,7 +233,7 @@
 		shuffledWords = shuffledWords.filter((w) => w.id !== word.id);
 
 		// Speak the sentence
-		speakSentenceWithWord(slotId, word);
+		lastSpeakPromise = speakSentenceWithWord(slotId, word);
 
 		if (draggedElement) {
 			draggedElement.style.transform = 'none';
@@ -240,7 +242,7 @@
 		}
 	}
 
-	function speakSentenceWithWord(slotId: string, word: Word) {
+	function speakSentenceWithWord(slotId: string, word: Word): Promise<void> {
 		let sentence = '';
 
 		if (level.type === 'simple') {
@@ -276,7 +278,7 @@
 			sentence = parts.join('');
 		}
 
-		speak(sentence);
+		return speak(sentence);
 	}
 
 	function onSlotCleared(slotId: string) {
@@ -294,13 +296,17 @@
 		card.style.width = 'auto';
 	}
 
-	function checkWinCondition() {
+	async function checkWinCondition() {
 		const slotIds = getSlotIdsForLevel();
 		const allSlotsFilled = slotIds.every((slotId) => filledSlots[slotId] !== null);
 
 		if (allSlotsFilled) {
+			jsConfetti.addConfetti();
+
+			// Wait for the current sentence to finish speaking
+			await lastSpeakPromise;
+
 			setTimeout(() => {
-				jsConfetti.addConfetti();
 				speak('Well done!');
 				setTimeout(() => {
 					resetGame();
