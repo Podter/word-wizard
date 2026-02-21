@@ -39,7 +39,9 @@
 	class="flex flex-1 flex-col justify-center gap-12 rounded-3xl border-4 border-blue-100 bg-white p-8 shadow-sm"
 >
 	{#if level.type === 'simple'}
-		<div class="sentence flex flex-wrap items-center text-3xl font-bold text-slate-700 md:text-5xl">
+		<div
+			class="sentence flex flex-wrap items-center justify-center text-3xl font-bold text-slate-700 md:text-5xl"
+		>
 			<span>{level.sentence}</span>
 			<div
 				id="slot-0"
@@ -61,7 +63,7 @@
 	{:else if level.type === 'multiple-sentences'}
 		{#each Object.entries(level.sentences) as [slotId, sentenceTemplate]}
 			<div
-				class="sentence flex flex-wrap items-center text-3xl font-bold text-slate-700 md:text-5xl"
+				class="sentence flex flex-wrap items-center justify-center text-3xl font-bold text-slate-700 md:text-5xl"
 			>
 				<span>{sentenceTemplate}</span>
 				<div
@@ -83,7 +85,9 @@
 			</div>
 		{/each}
 	{:else if level.type === 'long-sentence'}
-		<div class="sentence flex flex-wrap items-center text-3xl font-bold text-slate-700 md:text-5xl">
+		<div
+			class="sentence flex flex-wrap items-center justify-center text-3xl font-bold text-slate-700 md:text-5xl"
+		>
 			{#each getSentenceParts(level.sentence) as part}
 				{#if typeof part === 'string'}
 					<span>{part}</span>
