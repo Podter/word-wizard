@@ -7,8 +7,8 @@ export const LEVEL_5 = {
 	sentence: 'My {family} is {job}.',
 	words: {
 		family: [
-			{ word: 'mom', emoji: '👩' },
-			{ word: 'dad', emoji: '👨' },
+			{ word: 'mother', emoji: '👩' },
+			{ word: 'father', emoji: '👨' },
 			{ word: 'sister', emoji: '👧' },
 			{ word: 'brother', emoji: '👦' },
 			{ word: 'grandmother', emoji: '👵' },

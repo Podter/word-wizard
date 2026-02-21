@@ -56,8 +56,6 @@ export const LEVEL_3 = {
 			{ word: 'bacon', emoji: '🥓' },
 			{ word: 'egg', emoji: '🥚' },
 			{ word: 'cheese', emoji: '🧀' },
-			{ word: 'milk', emoji: '🥛' },
-			{ word: 'yogurt', emoji: '🍦' },
 			{ word: 'ice cream', emoji: '🍦' },
 			{ word: 'cake', emoji: '🎂' },
 			{ word: 'cookie', emoji: '🍪' },
@@ -65,19 +63,13 @@ export const LEVEL_3 = {
 			{ word: 'candy', emoji: '🍬' },
 			{ word: 'chocolate', emoji: '🍫' },
 			{ word: 'popcorn', emoji: '🍿' },
-			{ word: 'chips', emoji: '🥔' },
 			{ word: 'rice', emoji: '🍚' },
 			{ word: 'noodles', emoji: '🍜' },
 			{ word: 'sushi', emoji: '🍣' },
-			{ word: 'soup', emoji: '🍲' },
 			{ word: 'salad', emoji: '🥗' },
 			{ word: 'sandwich', emoji: '🥪' },
 			{ word: 'taco', emoji: '🌮' },
-			{ word: 'burrito', emoji: '🌯' },
-			{ word: 'coffee', emoji: '☕' },
-			{ word: 'tea', emoji: '🍵' },
-			{ word: 'juice', emoji: '🧃' },
-			{ word: 'water', emoji: '💧' }
+			{ word: 'burrito', emoji: '🌯' }
 		]
 	}
 } as const satisfies MultipleSentencesLevel<'animal' | 'food'>;

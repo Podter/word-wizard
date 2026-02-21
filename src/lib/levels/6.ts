@@ -14,7 +14,6 @@ export const LEVEL_6 = {
 			{ word: 'library', emoji: '📚' },
 			{ word: 'bank', emoji: '🏦' },
 			{ word: 'museum', emoji: '🏛️' },
-			{ word: 'airport', emoji: '✈️' },
 			{ word: 'train station', emoji: '🚂' },
 			{ word: 'cinema', emoji: '🎬' },
 			{ word: 'supermarket', emoji: '🛒' },
