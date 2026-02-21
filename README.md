@@ -1,30 +1,34 @@
-# WordWizard
+# WordWizard 🧙‍♂️
 
-An interactive word-learning game built with SvelteKit. Master English vocabulary through engaging levels with speech recognition and visual feedback.
+An ADHD-friendly English vocabulary learning game designed to help students discover and retain new words through interactive drag-and-drop gameplay.
 
-## Features
+## About WordWizard
 
-- 📚 **6 Progressive Levels** - Advance through increasingly challenging word puzzles
-- 🎤 **Speech Recognition** - Speak to interact with the game
-- ✨ **Confetti Celebrations** - Visual rewards for correct answers
-- 💬 **Interactive Gameplay** - Word cards, sentence boards, and real-time feedback
-- 📱 **Responsive Design** - Works seamlessly on desktop and mobile
+WordWizard gamifies English vocabulary learning with incomplete sentences and draggable word cards. Students complete sentences like "I like **_" or "I eat _**" by dragging the correct words into place. The game provides immediate visual and auditory feedback, making learning engaging and multi-sensory.
+
+### ADHD-Friendly Features
+
+- **Minimal Distraction**: Clean, focused interface with a clear separation between the sentence area and card deck
+- **Visual Cues**: High-contrast colors and emojis for easy recognition
+- **Multi-Sensory Learning**: Built-in text-to-speech reads words aloud when picked up or dropped
+- **Immediate Gratification**: Sound and visual feedback for every action
+- **Tactile Feedback**: Smooth drag-and-drop mechanics that work on mouse, touch, and tablet devices
+- **Error Tolerance**: Gentle corrections when students attempt illogical combinations—words are returned to the deck with a supportive message
+
+### Game Mechanics
+
+- **Progressive Levels**: Six difficulty levels with varying sentence complexity and vocabulary
+- **Category Constraints**: Smart validation (e.g., "I eat" only accepts food items, teaching semantic reasoning)
+- **Cross-Platform**: Works seamlessly on desktop, tablet, and mobile devices
+- **Audio Assistance**: Optional text-to-speech support to help students connect written words with their pronunciation
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 16+ or Bun
-- npm, yarn, or bun package manager
-
 ### Installation
 
-1. Clone the repository
-2. Install dependencies:
+Clone the repository and install dependencies:
 
-```sh
-npm install
-# or
+```bash
 bun install
 ```
 
@@ -32,43 +36,44 @@ bun install
 
 Start the development server:
 
-```sh
-npm run dev
-
-# Open in browser automatically
-npm run dev -- --open
+```bash
+bun run dev
 ```
 
-Development server runs on `http://localhost:5173`
+Open [http://localhost:5173](http://localhost:5173) in your browser to play.
 
-### Building
+### Building for Production
 
 Create a production build:
 
-```sh
-npm run build
+```bash
+bun run build
 ```
 
 Preview the production build:
 
-```sh
-npm run preview
+```bash
+bun run preview
 ```
 
 ## Project Structure
 
-```
-src/
-├── lib/
-│   ├── components/game/    # Game UI components
-│   ├── levels/             # Level definitions (1-6)
-│   └── confetti.ts         # Celebration effects
-├── routes/
-│   ├── +page.svelte        # Home page
-│   └── level/[id]/         # Dynamic level pages
-└── app.html                # Root HTML template
-```
+- `src/routes/` - Game pages and level routing
+- `src/lib/components/game/` - Core game components (sentence board, word cards, game header)
+- `src/lib/levels/` - Level data and configurations (6 levels with increasing difficulty)
 
-## Deployment
+## Technologies
 
-This project uses SvelteKit and can be deployed to various platforms. See the [SvelteKit adapter documentation](https://svelte.dev/docs/kit/adapters) for your target environment.
+Built with [SvelteKit](https://kit.svelte.dev/), TypeScript, and Vite.
+
+### Stack
+
+- **Framework**: SvelteKit
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Build Tool**: Vite
+- **Package Manager**: Bun
+
+Made for learners with ADHD in mind. 🎮📚
+
+_...and vibe-coded + ai generated. its my college assignment and i have to do it. im crine 😭_

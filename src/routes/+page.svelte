@@ -5,6 +5,7 @@
 
 <svelte:head>
 	<title>WordWizard</title>
+	<meta name="description" content="Pick a level and start learning through sentences." />
 </svelte:head>
 
 <div class="min-h-screen bg-linear-to-br from-blue-50 to-blue-100 p-6">

@@ -312,6 +312,10 @@
 <svelte:head>
 	<title>WordWizard - Level {level.id}</title>
 	<meta
+		name="description"
+		content="Practice your vocabulary by dragging words into the correct slots to form sentences."
+	/>
+	<meta
 		name="viewport"
 		content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
 	/>
