@@ -140,6 +140,14 @@
 		draggedElement = target;
 		initialRect = draggedElement.getBoundingClientRect();
 
+		// Create and insert placeholder
+		const placeholder = document.createElement('div');
+		placeholder.className = 'word-card-placeholder';
+		placeholder.style.width = initialRect.width + 'px';
+		placeholder.style.height = initialRect.height + 'px';
+		draggedElement.parentNode?.insertBefore(placeholder, draggedElement.nextSibling);
+		draggedElement.setAttribute('data-has-placeholder', 'true');
+
 		startX = e.clientX;
 		startY = e.clientY;
 		currentX = e.clientX;
@@ -171,7 +179,10 @@
 
 		const x = initialRect.left + dx;
 		const y = initialRect.top + dy;
-		draggedElement.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+
+		// Add slight rotation based on horizontal drag direction
+		const rotation = Math.max(Math.min(dx / 30, 8), -8);
+		draggedElement.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg)`;
 
 		const zones = document.querySelectorAll('.drop-zone');
 		zones.forEach((zone) => {
@@ -215,6 +226,13 @@
 		});
 
 		if (!dropped) returnToOriginal(draggedElement);
+
+		// Remove placeholder
+		const placeholder = draggedElement?.nextElementSibling;
+		if (placeholder && placeholder.classList.contains('word-card-placeholder')) {
+			placeholder.remove();
+		}
+		draggedElement.removeAttribute('data-has-placeholder');
 
 		draggedElement.classList.remove('dragging');
 		draggedElement = null;
@@ -394,5 +412,14 @@
 
 	:global(.dragging-active) {
 		cursor: grabbing !important;
+	}
+
+	:global(.word-card-placeholder) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 2px dashed #cbd5e1;
+		border-radius: 1rem;
+		background-color: #f8fafc;
 	}
 </style>
