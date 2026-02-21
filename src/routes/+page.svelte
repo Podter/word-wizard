@@ -6,7 +6,7 @@
 	<title>Learn English - Select a Level</title>
 </svelte:head>
 
-<div class="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 p-6">
+<div class="min-h-screen bg-linear-to-br from-blue-50 to-blue-100 p-6">
 	<div class="mx-auto max-w-6xl">
 		<header class="mb-12 text-center">
 			<h1 class="mb-2 text-5xl font-bold text-blue-600">Learn English</h1>
