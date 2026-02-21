@@ -1,36 +1,113 @@
 <script lang="ts">
+	import type { LongSentenceLevel, MultipleSentencesLevel, SimpleLevel } from '$lib/levels/types';
+
 	import type { Word } from './types';
 
-	export let slotLikeWord: Word | null;
-	export let slotEatWord: Word | null;
+	export let level: SimpleLevel | MultipleSentencesLevel | LongSentenceLevel;
+	export let filledSlots: Record<string, Word | null>;
+	export let onSlotCleared: (slotId: string) => void;
+
+	// Split sentence by placeholders like {place}, {job}, etc.
+	function getSentenceParts(sentence: string): (string | { type: 'placeholder'; id: string })[] {
+		const parts: (string | { type: 'placeholder'; id: string })[] = [];
+		const regex = /{(\w+)}/g;
+		let lastIndex = 0;
+		let match;
+
+		while ((match = regex.exec(sentence)) !== null) {
+			if (match.index > lastIndex) {
+				parts.push(sentence.substring(lastIndex, match.index));
+			}
+			parts.push({ type: 'placeholder', id: match[1] });
+			lastIndex = match.index + match[0].length;
+		}
+
+		if (lastIndex < sentence.length) {
+			parts.push(sentence.substring(lastIndex));
+		}
+
+		return parts;
+	}
+
+	function handleRightClick(e: MouseEvent, slotId: string) {
+		e.preventDefault();
+		onSlotCleared(slotId);
+	}
 </script>
 
 <section
 	class="flex flex-1 flex-col justify-center gap-12 rounded-3xl border-4 border-blue-100 bg-white p-8 shadow-sm"
 >
-	<div class="sentence flex flex-wrap items-center text-3xl font-bold text-slate-700 md:text-5xl">
-		<span>I like</span>
-		<div id="slot-like" class="drop-zone" class:filled={slotLikeWord} data-type="any">
-			{#if slotLikeWord}
-				<div class="word-card-slot">
-					<span class="text-3xl">{slotLikeWord.emoji}</span>
-					<span class="text-xl font-bold text-slate-700">{slotLikeWord.text}</span>
-				</div>
-			{/if}
+	{#if level.type === 'simple'}
+		<div class="sentence flex flex-wrap items-center text-3xl font-bold text-slate-700 md:text-5xl">
+			<span>{level.sentence}</span>
+			<div
+				id="slot-0"
+				class="drop-zone"
+				class:filled={filledSlots['0']}
+				data-type="any"
+				on:contextmenu={(e) => handleRightClick(e, '0')}
+				role="button"
+				tabindex="0"
+			>
+				{#if filledSlots['0']}
+					<div class="word-card-slot">
+						<span class="text-3xl">{filledSlots['0'].emoji}</span>
+						<span class="text-xl font-bold text-slate-700">{filledSlots['0'].text}</span>
+					</div>
+				{/if}
+			</div>
 		</div>
-	</div>
-
-	<div class="sentence flex flex-wrap items-center text-3xl font-bold text-slate-700 md:text-5xl">
-		<span>I eat</span>
-		<div id="slot-eat" class="drop-zone" class:filled={slotEatWord} data-type="food">
-			{#if slotEatWord}
-				<div class="word-card-slot">
-					<span class="text-3xl">{slotEatWord.emoji}</span>
-					<span class="text-xl font-bold text-slate-700">{slotEatWord.text}</span>
+	{:else if level.type === 'multiple-sentences'}
+		{#each Object.entries(level.sentences) as [slotId, sentenceTemplate]}
+			<div
+				class="sentence flex flex-wrap items-center text-3xl font-bold text-slate-700 md:text-5xl"
+			>
+				<span>{sentenceTemplate}</span>
+				<div
+					id="slot-{slotId}"
+					class="drop-zone"
+					class:filled={filledSlots[slotId]}
+					data-type={slotId}
+					on:contextmenu={(e) => handleRightClick(e, slotId)}
+					role="button"
+					tabindex="0"
+				>
+					{#if filledSlots[slotId]}
+						<div class="word-card-slot">
+							<span class="text-3xl">{filledSlots[slotId].emoji}</span>
+							<span class="text-xl font-bold text-slate-700">{filledSlots[slotId].text}</span>
+						</div>
+					{/if}
 				</div>
-			{/if}
+			</div>
+		{/each}
+	{:else if level.type === 'long-sentence'}
+		<div class="sentence flex flex-wrap items-center text-3xl font-bold text-slate-700 md:text-5xl">
+			{#each getSentenceParts(level.sentence) as part}
+				{#if typeof part === 'string'}
+					<span>{part}</span>
+				{:else}
+					<div
+						id="slot-{part.id}"
+						class="drop-zone"
+						class:filled={filledSlots[part.id]}
+						data-type={part.id}
+						on:contextmenu={(e) => handleRightClick(e, part.id)}
+						role="button"
+						tabindex="0"
+					>
+						{#if filledSlots[part.id]}
+							<div class="word-card-slot">
+								<span class="text-3xl">{filledSlots[part.id]?.emoji}</span>
+								<span class="text-xl font-bold text-slate-700">{filledSlots[part.id]?.text}</span>
+							</div>
+						{/if}
+					</div>
+				{/if}
+			{/each}
 		</div>
-	</div>
+	{/if}
 </section>
 
 <style>
