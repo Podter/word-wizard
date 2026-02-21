@@ -3,6 +3,7 @@ import type { SimpleLevel } from './types';
 export const LEVEL_2 = {
 	id: 2,
 	name: 'Fruits',
+	description: 'Learn the names of common fruits in English.',
 	type: 'simple',
 	sentence: 'I eat',
 	words: [

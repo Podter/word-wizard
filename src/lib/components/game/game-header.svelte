@@ -12,6 +12,7 @@
 
 <header class="relative z-10 flex items-center justify-between bg-white p-6 shadow-sm">
 	<div class="flex items-center gap-4">
+		<!-- eslint-disable svelte/no-navigation-without-resolve -->
 		<button
 			onclick={() => goto('/')}
 			class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 transition-colors hover:bg-gray-200"

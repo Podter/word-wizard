@@ -3,6 +3,7 @@ import type { LongSentenceLevel } from './types';
 export const LEVEL_6 = {
 	id: 6,
 	name: 'Places and Transportations',
+	description: 'Learn the names of common places and transportation methods in English.',
 	type: 'long-sentence',
 	sentence: 'I go to {place} by {transportation}.',
 	words: {
@@ -14,7 +15,6 @@ export const LEVEL_6 = {
 			{ word: 'library', emoji: '📚' },
 			{ word: 'bank', emoji: '🏦' },
 			{ word: 'museum', emoji: '🏛️' },
-			{ word: 'train station', emoji: '🚂' },
 			{ word: 'cinema', emoji: '🎬' },
 			{ word: 'supermarket', emoji: '🛒' },
 			{ word: 'hotel', emoji: '🏨' }
@@ -33,5 +33,9 @@ export const LEVEL_6 = {
 			{ word: 'truck', emoji: '🚚' },
 			{ word: 'helicopter', emoji: '🚁' }
 		]
+	},
+	incorrect: {
+		place: `That's not a place!`,
+		transportation: `I can't go there by {place}!`
 	}
-} as const satisfies LongSentenceLevel;
+} as const satisfies LongSentenceLevel<'place' | 'transportation'>;

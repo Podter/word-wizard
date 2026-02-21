@@ -156,7 +156,14 @@
 					handleDrop(word, slotId);
 					dropped = true;
 				} else if (word) {
-					speak(`That doesn't belong here!`);
+					let feedback = `That doesn't belong here!`;
+					if (level.type !== 'simple') {
+						const template = level.incorrect[slotId as keyof typeof level.incorrect] as string;
+						if (template) {
+							feedback = template.replace(/\{[^}]+\}/g, word.text);
+						}
+					}
+					speak(feedback);
 				}
 			}
 			zone.classList.remove('drag-over');

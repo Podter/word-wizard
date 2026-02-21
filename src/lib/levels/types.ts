@@ -1,6 +1,7 @@
 export interface BaseLevel {
 	id: number;
 	name: string;
+	description: string;
 	type: string;
 }
 
@@ -19,12 +20,14 @@ export interface MultipleSentencesLevel<T extends PropertyKey = string> extends 
 	type: 'multiple-sentences';
 	sentences: Record<T, string>;
 	words: Record<T, Word[]>;
+	incorrect: Record<T, string>;
 }
 
-export interface LongSentenceLevel extends BaseLevel {
+export interface LongSentenceLevel<T extends PropertyKey = string> extends BaseLevel {
 	type: 'long-sentence';
 	sentence: string;
-	words: Record<string, Word[]>;
+	words: Record<T, Word[]>;
+	incorrect: Record<T, string>;
 }
 
 export type Level = SimpleLevel | MultipleSentencesLevel | LongSentenceLevel;

@@ -8,34 +8,43 @@
 </svelte:head>
 
 <div class="min-h-screen bg-linear-to-br from-blue-50 to-blue-100 p-6">
-	<div class="mx-auto max-w-6xl">
-		<header class="mb-12 text-center">
-			<h1 class="mb-2 text-5xl font-bold text-blue-600">Learn English</h1>
-			<p class="text-xl text-gray-600">Vocabulary in Sentences</p>
-			<p class="text-lg text-gray-500">คำศัพท์ในประโยค</p>
+	<div class="mx-auto max-w-6xl py-8">
+		<header class="mb-10 text-center">
+			<p
+				class="mb-4 inline-flex rounded-full bg-blue-100 px-4 py-1 text-sm font-semibold text-blue-600"
+			>
+				Welcome! Let&apos;s practice together
+			</p>
+			<h1 class="mb-3 text-5xl font-bold text-blue-600">Learn English</h1>
+			<p class="text-xl text-gray-600">Pick a level and start learning through sentences</p>
 		</header>
+
+		<div class="mb-5 flex items-center justify-between">
+			<h2 class="text-xl font-bold text-blue-600">Choose your level</h2>
+			<p class="text-sm text-gray-500">Tap a card to begin</p>
+		</div>
 
 		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 			{#each LEVELS as level (level.id)}
 				<!-- eslint-disable svelte/no-navigation-without-resolve -->
 				<a
 					href="/level/{level.id}"
-					class="group flex flex-col gap-4 rounded-3xl bg-white p-8 shadow-lg transition-all hover:scale-105 hover:shadow-2xl"
+					class="group flex flex-col gap-4 rounded-3xl bg-white p-7 shadow-lg transition-all hover:scale-105 hover:shadow-2xl"
 				>
 					<div class="flex items-center justify-between">
-						<h2 class="text-2xl font-bold text-blue-600">Level {level.id}</h2>
+						<h2 class="text-2xl font-bold text-blue-600">{level.name}</h2>
 						<span
-							class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-2xl font-bold text-blue-600"
+							class="flex aspect-square size-12 items-center justify-center rounded-full bg-blue-100 text-2xl font-bold text-blue-600"
 						>
 							{level.id}
 						</span>
 					</div>
-					<p class="text-lg font-semibold text-gray-700">{level.name}</p>
-					<p class="text-sm text-gray-500 capitalize">{level.type.replace('-', ' ')}</p>
+					<p class="text-sm text-gray-500 capitalize">{level.type.replace('-', ' ')} practice</p>
+					<p class="text-sm text-gray-600">{level.description}</p>
 					<div
 						class="mt-4 flex items-center gap-2 text-sm font-semibold text-blue-600 transition-transform group-hover:translate-x-2"
 					>
-						<span>Play</span>
+						<span>Start now</span>
 						<ChevronRightIcon class="size-5" />
 					</div>
 				</a>

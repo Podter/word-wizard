@@ -2,7 +2,8 @@ import type { LongSentenceLevel } from './types';
 
 export const LEVEL_5 = {
 	id: 5,
-	name: 'My family and their jobs',
+	name: 'My family and jobs',
+	description: 'Learn the names of family members and common jobs in English.',
 	type: 'long-sentence',
 	sentence: 'My {family} is {job}.',
 	words: {
@@ -26,5 +27,9 @@ export const LEVEL_5 = {
 			{ word: 'engineer', emoji: '👨‍🔧' },
 			{ word: 'farmer', emoji: '👨‍🌾' }
 		]
+	},
+	incorrect: {
+		family: `That's not a family member!`,
+		job: `That's not a job!`
 	}
-} as const satisfies LongSentenceLevel;
+} as const satisfies LongSentenceLevel<'family' | 'job'>;

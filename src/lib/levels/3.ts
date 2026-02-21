@@ -3,6 +3,7 @@ import type { MultipleSentencesLevel } from './types';
 export const LEVEL_3 = {
 	id: 3,
 	name: 'Foods and Animals',
+	description: 'Learn the names of common foods and animals in English.',
 	type: 'multiple-sentences',
 	sentences: {
 		animal: 'I see',
@@ -28,7 +29,6 @@ export const LEVEL_3 = {
 			{ word: 'horse', emoji: '🐴' },
 			{ word: 'sheep', emoji: '🐑' },
 			{ word: 'goat', emoji: '🐐' },
-			{ word: 'chicken', emoji: '🐔' },
 			{ word: 'duck', emoji: '🦆' },
 			{ word: 'penguin', emoji: '🐧' },
 			{ word: 'owl', emoji: '🦉' },
@@ -71,5 +71,9 @@ export const LEVEL_3 = {
 			{ word: 'taco', emoji: '🌮' },
 			{ word: 'burrito', emoji: '🌯' }
 		]
+	},
+	incorrect: {
+		animal: `That's not an animal!`,
+		food: `I don't eat {animal}!`
 	}
 } as const satisfies MultipleSentencesLevel<'animal' | 'food'>;
