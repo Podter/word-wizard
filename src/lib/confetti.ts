@@ -1,5 +1,5 @@
 import JSConfetti from 'js-confetti';
-import { readable } from 'svelte/store';
+import { readable, writable } from 'svelte/store';
 
 export const CONFETTI_COLORS = [
 	'#f44336',
@@ -22,3 +22,5 @@ export const CONFETTI_COLORS = [
 ];
 
 export const jsConfetti = readable(new JSConfetti());
+
+export const confettiEnabled = writable(Boolean(localStorage.getItem('confetti-enabled') ?? true));

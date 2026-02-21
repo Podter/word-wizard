@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { ChevronRightIcon } from '@lucide/svelte';
+	import SettingsMenu from '$lib/components/settings-menu.svelte';
 	import { LEVELS } from '$lib/levels';
 </script>
 
@@ -7,6 +8,10 @@
 	<title>WordWizard</title>
 	<meta name="description" content="Pick a level and start learning through sentences." />
 </svelte:head>
+
+<div class="absolute top-4 right-4">
+	<SettingsMenu />
+</div>
 
 <div class="min-h-screen bg-linear-to-br from-blue-50 to-blue-100 p-6">
 	<div class="mx-auto max-w-6xl py-8">

@@ -2,6 +2,8 @@
 	import { ArrowLeftIcon, RotateCcwIcon } from '@lucide/svelte';
 	import { goto } from '$app/navigation';
 
+	import SettingsMenu from '../settings-menu.svelte';
+
 	interface Props {
 		levelId: string;
 		levelName: string;
@@ -26,13 +28,16 @@
 			<p class="text-sm text-gray-500">Level {levelId}</p>
 		</div>
 	</div>
-	<button
-		onclick={onReset}
-		class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 transition-colors hover:bg-blue-200"
-		title="Reset Game"
-	>
-		<RotateCcwIcon size={20} class="text-blue-700" />
-	</button>
+	<div class="flex gap-3">
+		<button
+			onclick={onReset}
+			class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 transition-colors hover:bg-blue-200"
+			title="Reset Game"
+		>
+			<RotateCcwIcon size={20} class="text-blue-700" />
+		</button>
+		<SettingsMenu />
+	</div>
 </header>
 
 <style>
