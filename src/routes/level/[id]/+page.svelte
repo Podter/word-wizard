@@ -1,15 +1,14 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-
-	import '@fontsource-variable/lexend';
-
 	import type { Word } from '$lib/components/game/types';
 	import GameHeader from '$lib/components/game/game-header.svelte';
 	import SentenceBoard from '$lib/components/game/sentence-board.svelte';
 	import { speak } from '$lib/components/game/speak';
-	import SuccessOverlay from '$lib/components/game/success-overlay.svelte';
 	import { words } from '$lib/components/game/types';
 	import WordCardList from '$lib/components/game/word-card-list.svelte';
+	import JSConfetti from 'js-confetti';
+	import { onMount } from 'svelte';
+
+	const jsConfetti = new JSConfetti();
 
 	let shuffledWords: Word[] = [];
 	let draggedElement: HTMLElement | null = null;
@@ -19,7 +18,6 @@
 		currentY = 0;
 	let initialRect: DOMRect | null = null;
 	let animationFrameId: number | null = null;
-	let showSuccess = false;
 
 	let slotLikeWord: Word | null = null;
 	let slotEatWord: Word | null = null;
@@ -160,8 +158,11 @@
 	function checkWinCondition() {
 		if (slotLikeWord && slotEatWord) {
 			setTimeout(() => {
-				showSuccess = true;
+				jsConfetti.addConfetti();
 				speak('Well done!');
+				setTimeout(() => {
+					resetGame();
+				}, 1000);
 			}, 300);
 		}
 	}
@@ -169,12 +170,7 @@
 	function resetGame() {
 		slotLikeWord = null;
 		slotEatWord = null;
-		showSuccess = false;
 		shuffleWords();
-	}
-
-	function closeOverlay() {
-		showSuccess = false;
 	}
 
 	onMount(() => {
@@ -204,10 +200,6 @@
 		<SentenceBoard {slotLikeWord} {slotEatWord} />
 		<WordCardList words={shuffledWords} {onPointerDown} />
 	</main>
-
-	{#if showSuccess}
-		<SuccessOverlay onClose={closeOverlay} />
-	{/if}
 </div>
 
 <style>
