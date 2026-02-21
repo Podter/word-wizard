@@ -1,9 +1,10 @@
 <script lang="ts">
 	import type { Level } from '$lib/levels/types';
-	import { CheckCircle2Icon, ChevronRightIcon } from '@lucide/svelte';
+	import { ChevronRightIcon, CircleCheckIcon } from '@lucide/svelte';
 	import SettingsMenu from '$lib/components/settings-menu.svelte';
 	import { LEVELS } from '$lib/levels';
 	import { onMount } from 'svelte';
+	import { SvelteSet } from 'svelte/reactivity';
 
 	let completedLevels: Set<number> = $state(new Set());
 
@@ -15,7 +16,7 @@
 	}
 
 	function loadCompletedLevels() {
-		const next = new Set<number>();
+		const next = new SvelteSet<number>();
 		for (const level of LEVELS) {
 			const totalWords = getTotalWords(level);
 			if (!totalWords) continue;
@@ -83,7 +84,7 @@
 								<span
 									class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700"
 								>
-									<CheckCircle2Icon class="size-4" />
+									<CircleCheckIcon class="size-4" />
 									Completed
 								</span>
 							{/if}
