@@ -315,10 +315,6 @@
 		name="description"
 		content="Practice your vocabulary by dragging words into the correct slots to form sentences."
 	/>
-	<meta
-		name="viewport"
-		content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-	/>
 </svelte:head>
 
 <div class="flex h-screen flex-col bg-blue-50">
