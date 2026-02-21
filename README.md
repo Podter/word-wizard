@@ -1,42 +1,74 @@
-# sv
+# WordWizard
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+An interactive word-learning game built with SvelteKit. Master English vocabulary through engaging levels with speech recognition and visual feedback.
 
-## Creating a project
+## Features
 
-If you're seeing this, you've probably already done this step. Congrats!
+- 📚 **6 Progressive Levels** - Advance through increasingly challenging word puzzles
+- 🎤 **Speech Recognition** - Speak to interact with the game
+- ✨ **Confetti Celebrations** - Visual rewards for correct answers
+- 💬 **Interactive Gameplay** - Word cards, sentence boards, and real-time feedback
+- 📱 **Responsive Design** - Works seamlessly on desktop and mobile
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 16+ or Bun
+- npm, yarn, or bun package manager
+
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
 
 ```sh
-# create a new project
-npx sv create my-app
+npm install
+# or
+bun install
 ```
 
-To recreate this project with the same configuration:
+### Development
 
-```sh
-# recreate this project
-bun x sv create --template minimal --types ts --add prettier eslint tailwindcss="plugins:none" --install bun learn-english
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Start the development server:
 
 ```sh
 npm run dev
 
-# or start the server and open the app in a new browser tab
+# Open in browser automatically
 npm run dev -- --open
 ```
 
-## Building
+Development server runs on `http://localhost:5173`
 
-To create a production version of your app:
+### Building
+
+Create a production build:
 
 ```sh
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+Preview the production build:
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+```sh
+npm run preview
+```
+
+## Project Structure
+
+```
+src/
+├── lib/
+│   ├── components/game/    # Game UI components
+│   ├── levels/             # Level definitions (1-6)
+│   └── confetti.ts         # Celebration effects
+├── routes/
+│   ├── +page.svelte        # Home page
+│   └── level/[id]/         # Dynamic level pages
+└── app.html                # Root HTML template
+```
+
+## Deployment
+
+This project uses SvelteKit and can be deployed to various platforms. See the [SvelteKit adapter documentation](https://svelte.dev/docs/kit/adapters) for your target environment.
