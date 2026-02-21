@@ -4,13 +4,10 @@
   "workspaces": {
     "": {
       "name": "learn-english",
-      "dependencies": {
-        "@fontsource-variable/lexend": "^5.2.11",
-        "js-confetti": "^0.13.1",
-      },
       "devDependencies": {
         "@eslint/compat": "^2.0.2",
         "@eslint/js": "^9.39.2",
+        "@fontsource-variable/lexend": "^5.2.11",
         "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
         "@sveltejs/adapter-static": "^3.0.10",
         "@sveltejs/kit": "^2.50.2",
@@ -23,6 +20,7 @@
         "eslint-plugin-import": "^2.32.0",
         "eslint-plugin-svelte": "^3.14.0",
         "globals": "^17.3.0",
+        "js-confetti": "^0.13.1",
         "prettier": "^3.8.1",
         "prettier-plugin-svelte": "^3.4.1",
         "prettier-plugin-tailwindcss": "^0.7.2",
