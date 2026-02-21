@@ -1,7 +1,43 @@
 <script lang="ts">
-	import { ChevronRightIcon } from '@lucide/svelte';
+	import type { Level } from '$lib/levels/types';
+	import { CheckCircle2Icon, ChevronRightIcon } from '@lucide/svelte';
 	import SettingsMenu from '$lib/components/settings-menu.svelte';
 	import { LEVELS } from '$lib/levels';
+	import { onMount } from 'svelte';
+
+	let completedLevels: Set<number> = $state(new Set());
+
+	function getTotalWords(level: Level): number {
+		if (level.type === 'simple') return level.words.length;
+
+		const wordMap = level.words as Record<string, { word: string; emoji: string }[]>;
+		return Object.values(wordMap).reduce((sum, words) => sum + words.length, 0);
+	}
+
+	function loadCompletedLevels() {
+		const next = new Set<number>();
+		for (const level of LEVELS) {
+			const totalWords = getTotalWords(level);
+			if (!totalWords) continue;
+
+			try {
+				const saved = localStorage.getItem(`used-words-level-${level.id}`);
+				if (!saved) continue;
+				const usedWords = JSON.parse(saved);
+				if (Array.isArray(usedWords) && usedWords.length >= totalWords) {
+					next.add(level.id);
+				}
+			} catch {
+				// Ignore malformed storage entries.
+			}
+		}
+
+		completedLevels = next;
+	}
+
+	onMount(() => {
+		loadCompletedLevels();
+	});
 </script>
 
 <svelte:head>
@@ -32,18 +68,31 @@
 
 		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 			{#each LEVELS as level (level.id)}
+				{@const isCompleted = completedLevels.has(level.id)}
 				<!-- eslint-disable svelte/no-navigation-without-resolve -->
 				<a
 					href="/level/{level.id}"
-					class="group flex flex-col gap-4 rounded-3xl bg-white p-7 shadow-lg transition-all hover:scale-105 hover:shadow-2xl"
+					class={`group flex flex-col gap-4 rounded-3xl bg-white p-7 shadow-lg transition-all hover:scale-105 hover:shadow-2xl ${
+						isCompleted ? 'ring-2 ring-emerald-200' : ''
+					}`}
 				>
 					<div class="flex items-center justify-between">
 						<h2 class="text-2xl font-bold text-blue-600">{level.name}</h2>
-						<span
-							class="flex aspect-square size-12 items-center justify-center rounded-full bg-blue-100 text-2xl font-bold text-blue-600"
-						>
-							{level.id}
-						</span>
+						<div class="flex items-center gap-2">
+							{#if isCompleted}
+								<span
+									class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700"
+								>
+									<CheckCircle2Icon class="size-4" />
+									Completed
+								</span>
+							{/if}
+							<span
+								class="flex aspect-square size-12 items-center justify-center rounded-full bg-blue-100 text-2xl font-bold text-blue-600"
+							>
+								{level.id}
+							</span>
+						</div>
 					</div>
 					<p class="text-sm text-gray-500 capitalize">{level.type.replace('-', ' ')} practice</p>
 					<p class="text-sm text-gray-600">{level.description}</p>
