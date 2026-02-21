@@ -1,0 +1,10 @@
+{
+	"servers": {
+		"svelte": {
+			"type": "stdio",
+			"command": "bun",
+			"args": ["svelte-mcp"]
+		}
+	},
+	"inputs": []
+}
