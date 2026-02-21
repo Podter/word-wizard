@@ -17,6 +17,7 @@
 	const jsConfetti = new JSConfetti();
 	const level = data.data;
 
+	let initialWords: Word[] = [];
 	let shuffledWords: Word[] = [];
 	let draggedElement: HTMLElement | null = null;
 	let startX = 0,
@@ -111,7 +112,7 @@
 
 	function shuffleWords() {
 		const allCards = convertLevelWordsToCards();
-		shuffledWords = [...allCards].sort(() => Math.random() - 0.5);
+		initialWords = [...allCards].sort(() => Math.random() - 0.5);
 	}
 
 	function canDropWordInSlot(word: Word, slotId: string): boolean {
@@ -344,7 +345,7 @@
 
 	function resetGame() {
 		initializeSlots();
-		shuffledWords = convertLevelWordsToCards();
+		shuffledWords = initialWords;
 		filledSlots = { ...filledSlots }; // Force reactivity
 	}
 
@@ -370,7 +371,14 @@
 	onMount(() => {
 		loadUsedWords();
 		initializeSlots();
-		shuffledWords = convertLevelWordsToCards();
+
+		// Shuffle words for levels with multiple categories
+		if (level.type === 'multiple-sentences' || level.type === 'long-sentence') {
+			shuffleWords();
+		} else {
+			initialWords = convertLevelWordsToCards();
+		}
+		shuffledWords = initialWords;
 
 		const preventDrag = (e: Event) => e.preventDefault();
 		window.addEventListener('dragstart', preventDrag);
