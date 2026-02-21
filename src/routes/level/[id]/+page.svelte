@@ -36,9 +36,7 @@
 		filledSlots = {};
 		wordToSlotMap = {};
 
-		if (level.type === 'simple') {
-			filledSlots['0'] = null;
-		} else if (level.type === 'multiple-sentences') {
+		if (level.type === 'multiple-sentences') {
 			for (const key of Object.keys(level.sentences)) {
 				filledSlots[key] = null;
 			}
@@ -48,6 +46,8 @@
 			while ((match = regex.exec(level.sentence)) !== null) {
 				filledSlots[match[1]] = null;
 			}
+		} else {
+			filledSlots['0'] = null;
 		}
 	}
 
@@ -146,6 +146,7 @@
 		document.body.classList.remove('dragging-active');
 
 		let dropped = false;
+		/* eslint-disable @typescript-eslint/no-non-null-assertion */
 		const word = shuffledWords.find((w) => w.id === draggedElement!.id);
 
 		for (const zone of document.querySelectorAll('.drop-zone')) {
@@ -164,7 +165,7 @@
 
 		if (!dropped) returnToOriginal(draggedElement);
 
-		const placeholder = draggedElement?.nextElementSibling;
+		const placeholder = draggedElement.nextElementSibling;
 		if (placeholder?.classList.contains('word-card-placeholder')) placeholder.remove();
 		draggedElement.removeAttribute('data-has-placeholder');
 		draggedElement.classList.remove('dragging');

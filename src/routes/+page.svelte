@@ -16,6 +16,7 @@
 
 		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 			{#each LEVELS as level (level.id)}
+				<!-- eslint-disable svelte/no-navigation-without-resolve -->
 				<a
 					href="/level/{level.id}"
 					class="group flex flex-col gap-4 rounded-3xl bg-white p-8 shadow-lg transition-all hover:scale-105 hover:shadow-2xl"

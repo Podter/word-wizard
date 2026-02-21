@@ -9,24 +9,23 @@
 
 	const { words, onPointerDown, usedWords = new Set() }: Props = $props();
 
+	/* eslint-disable @typescript-eslint/no-non-null-assertion */
 	let scrollContainer: HTMLDivElement = $state(null!);
 	let canScrollUp = $state(false);
 	let canScrollDown = $state(true);
 
 	function updateScrollButtons() {
-		if (scrollContainer) {
-			canScrollUp = scrollContainer.scrollTop > 0;
-			canScrollDown =
-				scrollContainer.scrollTop < scrollContainer.scrollHeight - scrollContainer.clientHeight;
-		}
+		canScrollUp = scrollContainer.scrollTop > 0;
+		canScrollDown =
+			scrollContainer.scrollTop < scrollContainer.scrollHeight - scrollContainer.clientHeight;
 	}
 
 	function scrollUp() {
-		scrollContainer?.scrollBy({ top: -150, behavior: 'smooth' });
+		scrollContainer.scrollBy({ top: -150, behavior: 'smooth' });
 	}
 
 	function scrollDown() {
-		scrollContainer?.scrollBy({ top: 150, behavior: 'smooth' });
+		scrollContainer.scrollBy({ top: 150, behavior: 'smooth' });
 	}
 </script>
 
