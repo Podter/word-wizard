@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@lucide/svelte';
+
 	import type { Word } from './types';
 
 	interface Props {
@@ -40,19 +42,7 @@
 			disabled={!canScrollUp}
 			aria-label="Scroll up"
 		>
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				width="24"
-				height="24"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="3"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-			>
-				<polyline points="18 15 12 9 6 15"></polyline>
-			</svg>
+			<ChevronUpIcon class="size-6" />
 		</button>
 
 		<div
@@ -75,7 +65,7 @@
 					<span class="text-3xl">{word.emoji}</span>
 					<span class="text-xl font-bold text-slate-700">{word.text}</span>
 					{#if usedWords.has(word.id)}
-						<span class="ml-auto text-lg">✓</span>
+						<CheckIcon class="ml-auto size-5" />
 					{/if}
 				</div>
 			{/each}
@@ -88,19 +78,7 @@
 			disabled={!canScrollDown}
 			aria-label="Scroll down"
 		>
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				width="24"
-				height="24"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="3"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-			>
-				<polyline points="6 9 12 15 18 9"></polyline>
-			</svg>
+			<ChevronDownIcon class="size-6" />
 		</button>
 	</div>
 </aside>

@@ -305,7 +305,7 @@
 </svelte:head>
 
 <div class="flex h-screen flex-col bg-blue-50">
-	<GameHeader onReset={resetGame} />
+	<GameHeader levelName={`${level.id}`} onReset={resetGame} />
 
 	<main class="flex flex-1 flex-col gap-6 overflow-hidden p-4 md:flex-row">
 		<SentenceBoard {level} {filledSlots} {onSlotCleared} />

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { ChevronRightIcon } from '@lucide/svelte';
 	import { LEVELS } from '$lib/levels';
 </script>
 
@@ -35,14 +36,7 @@
 						class="mt-4 flex items-center gap-2 text-sm font-semibold text-blue-600 transition-transform group-hover:translate-x-2"
 					>
 						<span>Play</span>
-						<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M9 5l7 7-7 7"
-							/>
-						</svg>
+						<ChevronRightIcon class="size-5" />
 					</div>
 				</a>
 			{/each}
