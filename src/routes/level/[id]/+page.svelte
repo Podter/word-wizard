@@ -4,14 +4,13 @@
 	import SentenceBoard from '$lib/components/game/sentence-board.svelte';
 	import { speak } from '$lib/components/game/speak';
 	import WordCardList from '$lib/components/game/word-card-list.svelte';
-	import JSConfetti from 'js-confetti';
+	import { jsConfetti } from '$lib/confetti';
 	import { onMount } from 'svelte';
 
 	import type { PageData } from './$types';
 
 	const { data }: { data: PageData } = $props();
 
-	const jsConfetti = new JSConfetti();
 	const level = $derived(data.data);
 	const STORAGE_KEY = $derived(`used-words-level-${level.id}`);
 
@@ -248,7 +247,7 @@
 		const allSlotsFilled = getSlotIds().every((id) => filledSlots[id] !== null);
 		if (!allSlotsFilled) return;
 
-		jsConfetti.addConfetti();
+		$jsConfetti.addConfetti();
 		await lastSpeakPromise;
 
 		setTimeout(() => {
