@@ -4,7 +4,7 @@
 	import SentenceBoard from '$lib/components/game/sentence-board.svelte';
 	import { speak } from '$lib/components/game/speak';
 	import WordCardList from '$lib/components/game/word-card-list.svelte';
-	import { jsConfetti } from '$lib/confetti';
+	import { CONFETTI_COLORS, jsConfetti } from '$lib/confetti';
 	import { onMount } from 'svelte';
 
 	import type { PageData } from './$types';
@@ -247,7 +247,14 @@
 		const allSlotsFilled = getSlotIds().every((id) => filledSlots[id] !== null);
 		if (!allSlotsFilled) return;
 
-		$jsConfetti.addConfetti();
+		Promise.all([
+			$jsConfetti.addConfetti({
+				emojis: initialWords.map(({ emoji }) => emoji)
+			}),
+			$jsConfetti.addConfetti({
+				confettiColors: CONFETTI_COLORS
+			})
+		]);
 		await lastSpeakPromise;
 
 		setTimeout(() => {
