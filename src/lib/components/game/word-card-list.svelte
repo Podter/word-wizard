@@ -3,6 +3,7 @@
 
 	export let words: Word[];
 	export let onPointerDown: (e: PointerEvent, word: Word) => void;
+	export let usedWords: Set<string> = new Set();
 </script>
 
 <aside class="flex w-full flex-col gap-4 rounded-3xl bg-blue-100/50 p-6 md:w-80">
@@ -12,6 +13,7 @@
 			<div
 				id={word.id}
 				class="word-card flex items-center gap-3 rounded-2xl border-2 border-transparent bg-white p-4 shadow-md hover:border-blue-300"
+				class:used={usedWords.has(word.id)}
 				role="button"
 				tabindex="0"
 				on:pointerdown={(e) => onPointerDown(e, word)}
@@ -20,6 +22,9 @@
 			>
 				<span class="text-3xl">{word.emoji}</span>
 				<span class="text-xl font-bold text-slate-700">{word.text}</span>
+				{#if usedWords.has(word.id)}
+					<span class="ml-auto text-lg">✓</span>
+				{/if}
 			</div>
 		{/each}
 	</div>
@@ -44,5 +49,15 @@
 
 	.word-card:active {
 		cursor: grabbing;
+	}
+
+	.word-card.used {
+		background-color: #dcfce7;
+		border-color: #22c55e;
+	}
+
+	.word-card.used span:last-child {
+		color: #16a34a;
+		font-weight: bold;
 	}
 </style>

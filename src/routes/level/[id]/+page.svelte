@@ -25,6 +25,9 @@
 		currentY = 0;
 	let initialRect: DOMRect | null = null;
 	let animationFrameId: number | null = null;
+	let usedWords: Set<string> = new Set();
+
+	const STORAGE_KEY = `used-words-level-${level.id}`;
 
 	// Dynamic slots based on level type
 	let filledSlots: Record<string, Word | null> = {};
@@ -126,6 +129,12 @@
 
 	function onPointerDown(e: PointerEvent, word: Word) {
 		if (draggedElement) return;
+
+		// Mark word as used
+		if (!usedWords.has(word.id)) {
+			usedWords.add(word.id);
+			saveUsedWords();
+		}
 
 		const target = e.currentTarget as HTMLElement;
 		draggedElement = target;
@@ -317,13 +326,33 @@
 
 	function resetGame() {
 		initializeSlots();
-		shuffleWords();
+		shuffledWords = convertLevelWordsToCards();
 		filledSlots = { ...filledSlots }; // Force reactivity
 	}
 
+	function saveUsedWords() {
+		try {
+			localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(usedWords)));
+		} catch (e) {
+			console.error('Failed to save used words:', e);
+		}
+	}
+
+	function loadUsedWords() {
+		try {
+			const saved = localStorage.getItem(STORAGE_KEY);
+			if (saved) {
+				usedWords = new Set(JSON.parse(saved));
+			}
+		} catch (e) {
+			console.error('Failed to load used words:', e);
+		}
+	}
+
 	onMount(() => {
+		loadUsedWords();
 		initializeSlots();
-		shuffleWords();
+		shuffledWords = convertLevelWordsToCards();
 
 		const preventDrag = (e: Event) => e.preventDefault();
 		window.addEventListener('dragstart', preventDrag);
@@ -347,7 +376,7 @@
 
 	<main class="flex flex-1 flex-col gap-6 overflow-hidden p-4 md:flex-row">
 		<SentenceBoard {level} {filledSlots} {onSlotCleared} />
-		<WordCardList words={shuffledWords} {onPointerDown} />
+		<WordCardList words={shuffledWords} {onPointerDown} {usedWords} />
 	</main>
 </div>
 
