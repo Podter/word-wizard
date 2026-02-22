@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Level } from '$lib/levels/types';
-	import { ChevronRightIcon, CircleCheckIcon } from '@lucide/svelte';
+	import { ChevronRightIcon, CircleCheckIcon, PrinterIcon } from '@lucide/svelte';
 	import SettingsMenu from '$lib/components/settings-menu.svelte';
 	import { LEVELS } from '$lib/levels';
 	import { onMount } from 'svelte';
@@ -46,7 +46,14 @@
 	<meta name="description" content="Pick a level and start learning through sentences." />
 </svelte:head>
 
-<div class="absolute top-4 right-4">
+<div class="absolute top-4 right-4 flex gap-3">
+	<a
+		href="/print"
+		class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 transition-colors hover:bg-blue-200"
+	>
+		<PrinterIcon size={20} class="text-blue-700" />
+		<span class="sr-only">Print Levels</span>
+	</a>
 	<SettingsMenu />
 </div>
 
