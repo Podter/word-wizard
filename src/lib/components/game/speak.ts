@@ -14,3 +14,8 @@ export function speak(text: string): Promise<void> {
 		}
 	});
 }
+
+export function unlockSpeech() {
+	const utterance = new SpeechSynthesisUtterance('');
+	window.speechSynthesis.speak(utterance);
+}

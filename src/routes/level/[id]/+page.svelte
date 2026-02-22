@@ -2,7 +2,7 @@
 	import type { Word } from '$lib/components/game/types';
 	import GameHeader from '$lib/components/game/game-header.svelte';
 	import SentenceBoard from '$lib/components/game/sentence-board.svelte';
-	import { speak } from '$lib/components/game/speak';
+	import { speak, unlockSpeech } from '$lib/components/game/speak';
 	import WordCardList from '$lib/components/game/word-card-list.svelte';
 	import { CONFETTI_COLORS, confettiEnabled, jsConfetti } from '$lib/confetti';
 	import { onMount } from 'svelte';
@@ -274,6 +274,7 @@
 	}
 
 	function resetGame() {
+		unlockSpeech();
 		initializeSlots();
 		shuffledWords = initialWords;
 	}

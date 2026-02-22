@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Level } from '$lib/levels/types';
 	import { ChevronRightIcon, CircleCheckIcon, PrinterIcon } from '@lucide/svelte';
+	import { unlockSpeech } from '$lib/components/game/speak';
 	import SettingsMenu from '$lib/components/settings-menu.svelte';
 	import { LEVELS } from '$lib/levels';
 	import { onMount } from 'svelte';
@@ -83,6 +84,7 @@
 					class={`group flex flex-col gap-4 rounded-3xl bg-white p-7 shadow-lg transition-all hover:scale-105 hover:shadow-2xl ${
 						isCompleted ? 'ring-2 ring-emerald-200' : ''
 					}`}
+					onclick={unlockSpeech}
 				>
 					<div class="flex items-center justify-between">
 						<h2 class="text-2xl font-bold text-blue-600">{level.name}</h2>
