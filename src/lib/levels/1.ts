@@ -2,7 +2,7 @@ import type { SimpleLevel } from './types';
 
 export const LEVEL_1 = {
 	id: 1,
-	name: 'Colors',
+	name: '🌈 Colors',
 	description: 'Learn the names of common colors in English.',
 	type: 'simple',
 	sentence: 'I like',

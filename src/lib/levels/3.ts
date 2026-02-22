@@ -2,7 +2,7 @@ import type { MultipleSentencesLevel } from './types';
 
 export const LEVEL_3 = {
 	id: 3,
-	name: 'Foods and Animals',
+	name: '🐶 Foods and Animals',
 	description: 'Learn the names of common foods and animals in English.',
 	type: 'multiple-sentences',
 	sentences: {

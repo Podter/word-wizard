@@ -2,7 +2,7 @@ import type { LongSentenceLevel } from './types';
 
 export const LEVEL_6 = {
 	id: 6,
-	name: 'Places and Transportations',
+	name: '🏫 Places and Transportations',
 	description: 'Learn the names of common places and transportation methods in English.',
 	type: 'long-sentence',
 	sentence: 'I go to {place} by {transportation}.',

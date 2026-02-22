@@ -2,7 +2,7 @@ import type { MultipleSentencesLevel } from './types';
 
 export const LEVEL_4 = {
 	id: 4,
-	name: 'Objects and Feelings',
+	name: '📚 Objects and Feelings',
 	description: 'Learn the names of common objects and feelings in English.',
 	type: 'multiple-sentences',
 	sentences: {

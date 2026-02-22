@@ -2,7 +2,7 @@ import type { LongSentenceLevel } from './types';
 
 export const LEVEL_5 = {
 	id: 5,
-	name: 'My family and jobs',
+	name: '🙋‍♂️ Family and Jobs',
 	description: 'Learn the names of family members and common jobs in English.',
 	type: 'long-sentence',
 	sentence: 'My {family} is {job}.',
