@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Level, Word } from '$lib/levels/types';
 	import { ArrowLeftIcon } from '@lucide/svelte';
+	import QrCode from '$lib/components/qr-code.svelte';
 	import { LEVELS } from '$lib/levels';
 
 	function getSentenceParts(sentence: string) {
@@ -27,7 +28,7 @@
 		return chunks;
 	}
 
-	const WORDS_PER_PAGE = 30;
+	const WORDS_PER_PAGE = 20;
 </script>
 
 <svelte:head>
@@ -67,11 +68,11 @@
 			</div>
 
 			<div
-				class="flex flex-1 flex-col justify-center gap-6 rounded-3xl border-4 border-blue-100 bg-[#f0f9ff] px-12 py-10 shadow-sm print:shadow-none"
+				class="relative flex min-h-[704px] flex-1 flex-col justify-center gap-16 rounded-3xl border-4 border-blue-100 bg-[#f0f9ff] px-12 py-10 shadow-sm print:shadow-none"
 			>
 				{#if level.type === 'simple'}
 					<div
-						class="flex flex-wrap items-center justify-center gap-2 text-[40px] font-bold text-slate-700"
+						class="flex scale-150 flex-wrap items-center justify-center gap-2 text-[40px] font-bold text-slate-700"
 					>
 						<span>{level.sentence}</span>
 						{@render dropZone()}
@@ -79,7 +80,7 @@
 				{:else if level.type === 'multiple-sentences'}
 					{#each Object.entries(level.sentences) as [slotId, sentenceTemplate] (slotId)}
 						<div
-							class="flex flex-wrap items-center justify-center gap-2 text-[40px] font-bold text-slate-700"
+							class="flex scale-150 flex-wrap items-center justify-center gap-2 text-[40px] font-bold text-slate-700"
 						>
 							<span>{sentenceTemplate}</span>
 							{@render dropZone()}
@@ -87,7 +88,7 @@
 					{/each}
 				{:else if level.type === 'long-sentence'}
 					<div
-						class="flex flex-wrap items-center justify-center gap-2 text-[40px] font-bold text-slate-700"
+						class="flex scale-150 flex-wrap items-center justify-center gap-2 text-[40px] font-bold text-slate-700"
 					>
 						{#each getSentenceParts(level.sentence) as part}
 							{#if typeof part === 'string'}
@@ -98,6 +99,10 @@
 						{/each}
 					</div>
 				{/if}
+				<!-- QR Code -->
+				<div class="absolute right-6 bottom-6 size-24 border-2 border-slate-400 bg-white">
+					<QrCode url={`https://wordwizard.podter.me/level/${level.id}`} />
+				</div>
 			</div>
 		</div>
 
@@ -116,10 +121,10 @@
 						{/if}
 					</h1>
 				</div>
-				<div class="flex flex-wrap justify-center gap-3">
+				<div class="flex flex-wrap justify-center gap-24">
 					{#each wordChunk as word}
 						<div
-							class="flex min-w-45 items-center justify-center gap-3 rounded-2xl border-3 border-slate-300 bg-white px-4 shadow-md print:shadow-none"
+							class="flex min-w-45 scale-150 items-center justify-center gap-3 rounded-2xl border-3 border-slate-300 bg-white px-4 shadow-md print:shadow-none"
 							style="height: 72px;"
 						>
 							<span class="text-[30px] leading-none">{word.emoji}</span>

@@ -1,5 +1,7 @@
 # WordWizard 🧙‍♂️
 
+TODO: add level complete dialog, fix unlockSpeech
+
 An ADHD-friendly English vocabulary learning game designed to help students discover and retain new words through interactive drag-and-drop gameplay.
 
 ## About WordWizard
